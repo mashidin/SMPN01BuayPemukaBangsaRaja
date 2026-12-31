@@ -1,0 +1,8 @@
+{
+  "name": "smpn01-website",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/utama.js --bundle --minify --format=iife --target=es2020 --outfile=app.js" },
+  "dependencies": { "animejs": "^5.1.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

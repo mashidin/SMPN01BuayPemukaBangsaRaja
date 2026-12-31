@@ -4,8 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SMP Negeri 01 Buay Pemuka Bangsa Raja</title>
+  <meta name="description" content="Pengumuman, berita, dan kontak SMP Negeri 01 Buay Pemuka Bangsa Raja, Ogan Komering Ulu Timur, Sumatera Selatan.">
+  <meta name="theme-color" content="#edf1f2">
+  <link rel="preload" href="font/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
-  <h1>Ini Beranda</h1>
+  <a class="lompat" href="#pengumuman">Langsung ke pengumuman</a>
+  <header id="atas"><a class="merek" href="#awal">SMPN 01</a><nav aria-label="Menu utama"></nav></header>
+  <main>
+    <section class="panggung" id="awal">
+      <div class="layar">
+        <canvas id="gedung" role="img" aria-label="Gambar garis gedung sekolah dengan dinding kuning, garis biru, dan atap genteng cokelat"></canvas>
+        <svg id="penunjuk" aria-hidden="true"></svg>
+        <div class="pembuka"><h1><span>SMP Negeri 01</span> <span>Buay Pemuka Bangsa Raja</span></h1><p>Desa Anyar, Ogan Komering Ulu Timur</p></div>
+        <div class="terdekat"></div>
+        <div class="ruang"></div>
+      </div>
+    </section>
+    <div id="isi"></div>
+  </main>
+  <footer><p>Pratinjau desain. Berita dan tanggal masih contoh.</p></footer>
+  <dialog id="baca" aria-labelledby="judul-baca"></dialog>
+  <noscript>Aktifkan JavaScript untuk melihat berita dan pengumuman sekolah.</noscript>
+  <script src="app.js" defer></script>
 </body>
 </html>
