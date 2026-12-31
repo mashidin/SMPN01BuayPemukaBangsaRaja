@@ -2,7 +2,15 @@
   "name": "smpn01-website",
   "private": true,
   "type": "module",
-  "scripts": { "build": "esbuild src/utama.js --bundle --minify --format=iife --target=es2020 --outfile=app.js" },
-  "dependencies": { "animejs": "^5.1.0" },
-  "devDependencies": { "esbuild": "^0.25.0" }
+  "scripts": {
+    "build": "esbuild src/utama.js --bundle --minify --format=iife --target=es2020 --outfile=app.js && node alat/bangun.mjs",
+    "og": "node alat/og.mjs",
+    "lihat": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "animejs": "^5.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
 }
