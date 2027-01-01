@@ -4,12 +4,12 @@ import {sekolah,kepala,guru,pengumuman,berita} from '../src/data.js';
 import {aman,lengkap,slug,alamatBerita,terdekat,papan} from '../src/tampilan.js';
 const DOMAIN='https://smpn01buaypemukabangsaraja.my.id',urut=[...berita].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
 if(new Set(urut.map(b=>slug(b.judul))).size!==urut.length)throw Error('Ada dua berita dengan judul yang sama');
-const MENU=[['/berita/','Berita'],['/pengumuman/','Pengumuman'],['/profil/','Profil'],['/kontak/','Kontak']];
+const MENU=[['/','Beranda'],['/berita/','Berita'],['/pengumuman/','Pengumuman'],['/profil/','Profil'],['/kontak/','Kontak']];
 const gambar=(b,sifat='')=>`<canvas data-g="${b.gambar}" ${sifat} style="view-transition-name:g-${slug(b.judul)}" aria-hidden="true"></canvas>`;
 const kartu=(b,h='h3')=>`<a class="cerita" href="${alamatBerita(b)}">${gambar(b)}<div><time datetime="${b.tanggal}">${lengkap(b.tanggal)}</time><${h}>${aman(b.judul)}</${h}><p>${aman(b.isi[0])}</p></div></a>`;
 
 function halaman(jalur,{judul,ket,isi,kelas='',og='sekolah',jenis='website',indeks=true}){
-  const penuh=jalur==='/'?sekolah.nama:`${judul} - SMPN 01 Buay Pemuka Bangsa Raja`,aktif=MENU.find(([h])=>jalur.startsWith(h))?.[0];
+  const penuh=jalur==='/'?sekolah.nama:`${judul} - SMPN 01 Buay Pemuka Bangsa Raja`,aktif=MENU.find(([h])=>h==='/'?jalur==='/':jalur.startsWith(h))?.[0];
   const html=`<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -28,7 +28,7 @@ ${indeks?`<link rel="canonical" href="${DOMAIN}${jalur}">`:'<meta name="robots" 
 </head>
 <body class="${kelas}">
 <a class="lompat" href="#isi">Langsung ke isi</a>
-<header><a class="merek" href="/"${jalur==='/'?' aria-current="page"':''}>SMPN 01</a><nav aria-label="Menu utama">${MENU.map(([h,n])=>`<a href="${h}"${h===aktif?` aria-current="${h===jalur?'page':'true'}"`:''}>${n}</a>`).join('')}</nav></header>
+<header><a class="merek" href="/">SMPN 01</a><nav aria-label="Menu utama">${MENU.map(([h,n])=>`<a href="${h}"${h===aktif?` aria-current="${h===jalur?'page':'true'}"`:''}>${n}</a>`).join('')}</nav></header>
 <main id="isi">
 ${isi}
 </main>
@@ -55,5 +55,5 @@ halaman('/profil/',{judul:'Profil sekolah',ket:`${sekolah.nama}, sekolah ${sekol
 const hubung=[['Telepon',sekolah.telepon,'tel:'],['Email',sekolah.email,'mailto:']].filter(h=>h[1]);
 halaman('/kontak/',{judul:'Kontak',ket:`Alamat dan peta lokasi: ${sekolah.alamat}`,isi:`<div class="lebar hal dua"><div><h1>Kontak</h1><address>${aman(sekolah.alamat)}</address>${hubung.map(([n,v,k])=>`<p>${n} <a href="${k}${aman(v)}">${aman(v)}</a></p>`).join('')}<a class="tombol" href="${sekolah.peta}" target="_blank" rel="noopener">Buka di Google Maps</a></div><canvas data-g="depan" role="img" aria-label="Gambar gedung sekolah dilihat dari depan"></canvas></div>`});
 halaman('/404.html',{judul:'Halaman tidak ditemukan',ket:'Halaman tidak ditemukan',indeks:false,isi:`<div class="lebar hal"><h1>Halaman tidak ditemukan</h1><p>Alamatnya mungkin salah ketik, atau beritanya sudah dihapus.</p><a class="tombol" href="/">Ke beranda</a></div>`});
-writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/',...MENU.map(m=>m[0]),...urut.map(alamatBerita)].map(j=>`<url><loc>${DOMAIN}${j}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...MENU.map(m=>m[0]),...urut.map(alamatBerita)].map(j=>`<url><loc>${DOMAIN}${j}</loc></url>`).join('')}</urlset>\n`);
 for(const n of ['sekolah',...urut.map(b=>slug(b.judul))])if(!existsSync(`og/${n}.png`))console.warn(`Gambar og/${n}.png belum ada, jalankan: npm run og`);
