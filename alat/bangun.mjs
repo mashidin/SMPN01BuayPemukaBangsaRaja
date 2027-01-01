@@ -39,13 +39,13 @@ ${isi}
   const f=jalur.endsWith('/')?`.${jalur}index.html`:`.${jalur}`;mkdirSync(f.replace(/[^/]+$/,''),{recursive:true});writeFileSync(f,html)}
 
 for(const d of ['berita','pengumuman','profil','kontak'])rmSync(d,{recursive:true,force:true});
-const RUANG=[['/pengumuman/','Pengumuman','Kalender dan jadwal'],['/berita/','Berita',`${berita.length} cerita terbaru`],['/profil/','Profil',`Sekolah ${sekolah.status.toLowerCase()}, NPSN ${sekolah.npsn}`],['/kontak/','Kontak','Alamat dan peta lokasi']];
 halaman('/',{judul:sekolah.nama,ket:'Pengumuman, berita, dan kontak SMP Negeri 01 Buay Pemuka Bangsa Raja, Ogan Komering Ulu Timur, Sumatera Selatan.',kelas:'beranda',isi:`<section class="panggung"><div class="layar">
-<canvas id="gedung" role="img" aria-label="Gambar gedung sekolah dengan dinding kuning, garis biru, dan atap genteng cokelat"></canvas><svg id="penunjuk" aria-hidden="true"></svg>
+<canvas id="gedung" role="img" aria-label="Gambar gedung sekolah dengan dinding kuning, garis biru, dan atap genteng cokelat"></canvas>
+<div id="surya" role="slider" tabindex="0" aria-label="Jam di gambar, geser untuk melihat pagi sampai malam" aria-valuemin="0" aria-valuemax="1440" aria-valuenow="720"><b></b></div>
 <div class="pembuka"><h1><span>SMP Negeri 01</span> <span>Buay Pemuka Bangsa Raja</span></h1><p>Desa Anyar, Ogan Komering Ulu Timur</p></div>
 <div class="terdekat">${terdekat(pengumuman)}</div>
-<div class="ruang">${RUANG.map(([h,n,k])=>`<a href="${h}"><b>${n}</b><span>${k}</span></a>`).join('')}</div>
 </div></section>
+${pengumuman.length?`<section class="kelas"><div class="lebar"><div class="kepala"><h2>Pengumuman</h2><a href="/pengumuman/">Semua pengumuman</a></div><div class="papan">${papan(pengumuman)}</div></div></section>`:'<section class="kelas"></section>'}
 ${urut.length?`<section class="lebar kabar"><div class="kepala"><h2>Berita terbaru</h2><a href="/berita/">Semua berita</a></div><div class="daftar">${urut.slice(0,3).map(b=>kartu(b)).join('')}</div></section>`:''}`});
 halaman('/berita/',{judul:'Berita',ket:'Kabar kegiatan siswa dan guru SMP Negeri 01 Buay Pemuka Bangsa Raja.',isi:`<div class="lebar hal"><h1>Berita</h1><div class="arsip">${urut.map(b=>kartu(b,'h2')).join('')||'<p>Belum ada berita.</p>'}</div></div>`});
 for(const b of urut){const j=alamatBerita(b),lain=urut.filter(x=>x!==b).slice(0,2);halaman(j,{judul:b.judul,ket:b.isi[0],og:slug(b.judul),jenis:'article',isi:`<article class="hal">${gambar(b,'class="besar"')}<time datetime="${b.tanggal}">${lengkap(b.tanggal)}</time><h1>${aman(b.judul)}</h1>${b.isi.map(p=>`<p>${aman(p)}</p>`).join('')}<a class="bagikan" href="https://wa.me/?text=${encodeURIComponent(`${b.judul}\n${DOMAIN}${j}`)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a></article>${lain.length?`<section class="lebar lainnya"><h2>Berita lain</h2><div>${lain.map(x=>kartu(x)).join('')}</div></section>`:''}`})}

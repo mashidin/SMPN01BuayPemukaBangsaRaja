@@ -1,12 +1,12 @@
 import {Model} from './pena.js';
 // Warna mengikuti gedung aslinya: dinding kuning, bawah putih, garis biru, genteng cokelat, lis hijau
-const KUNING='#f4c94f',PUTIH='#fbfcfd',BIRU='#3d86c6',GENTENG=['#b4664a','#a95c42'],HIJAU='#2f7a5f',KRIM='#fff0c4',KACA='#8fb8d8',KAYU='#d9a067',COKLAT='#6d4130',LANTAI='#dfe4e6';
+const KUNING='#f4c94f',PUTIH='#fbfcfd',BIRU='#3d86c6',GENTENG=['#b4664a','#a95c42'],HIJAU='#2f7a5f',KRIM='#fff0c4',KACA='#8fb8d8',KAYU='#d9a067',COKLAT='#6d4130',LANTAI='#dfe4e6',PAPAN='#1f5a48';
 
-export function gedung(){
+export function gedung(luar=false){
   const m=new Model(),L=18,D=4.4;
   m.kotak(L+1.4,.3,D+2.6,LANTAI,{z:.6});m.kotak(5,.24,2.6,LANTAI,{y:-.02,z:D/2+3});for(let i=0;i<3;i++)m.kotak(5.6,.1,.4,LANTAI,{y:-.06-i*.05,z:D/2+4.5+i*.4});
   // isi kelas: papan tulis, meja, bangku
-  for(const x of [-7.2,-3.6,3.6,7.2]){m.kotak(1.9,.95,.06,'#2c5a4b',{x,y:1.55,z:-D/2+.18});
+  for(const x of [-7.2,-3.6,3.6,7.2]){m.kotak(2.02,1.07,.05,KAYU,{x,y:1.55,z:-D/2+.15});m.kotak(1.9,.95,.06,PAPAN,{x,y:1.55,z:-D/2+.18});
     for(const c of [-.75,.75])for(let r=0;r<3;r++){const z=-.75+r*.98,X=x+c;m.kotak(1.02,.06,.42,KAYU,{x:X,y:.72,z});for(const e of [-.46,.46])m.kotak(.05,.55,.36,KAYU,{x:X+e,y:.42,z});m.kotak(.8,.05,.28,KAYU,{x:X,y:.46,z:z+.42});m.kotak(.8,.34,.04,KAYU,{x:X,y:.72,z:z+.56})}}
   // dinding
   const w=1;for(const z of [-D/2,D/2]){for(const x of [-5.4,5.4]){const l=7.2,y0=x-l/2+.17,s=(l-.34)/4;m.kotak(l,1,.18,PUTIH,{x,y:.65,z,l:w});m.kotak(l,.16,.24,BIRU,{x,y:1.21,z,l:w});m.kotak(l,.42,.18,KUNING,{x,y:3.05,z,l:w});
@@ -25,7 +25,12 @@ export function gedung(){
   m.prisma([[-2.7,0],[2.7,0],[0,1.6]],.16,KRIM,{y:ay,z:D/2+3.58,l:3});const sp=Math.atan2(1.6,2.7),lp=Math.hypot(1.6,2.7)+.35;
   for(const e of [1,-1]){for(let n=0;n<7;n++)m.kotak(lp/7+.03,.08,3.7,GENTENG[n%2],{x:e*2.95*(n+.5)/7,y:ay+.16+1.75*(1-(n+.5)/7),z:D/2+2.05,rz:-e*sp,l:3});m.kotak(lp,.2,.08,HIJAU,{x:e*1.47,y:ay+.98,z:D/2+3.94,rz:-e*sp,l:3})}
   // paving segi enam di halaman
-  const q=.62,t=q*Math.sqrt(3)/2;for(let a=-9;a<=9;a++)for(let b=0;b<6;b++){const x=a*q*1.5,z=D/2+5.4+b*t*2+(a&1?t:0),tepi=Math.abs(x)*.42+Math.abs(b-1)*.9;if(tepi>4.2+(a*7%3)*.3)continue;for(let n=0;n<6;n++){if(n>2&&b)continue;const s=n*Math.PI/3,r=s+Math.PI/3;m.ruas([x+Math.cos(s)*q,-.2,z+Math.sin(s)*q],[x+Math.cos(r)*q,-.2,z+Math.sin(r)*q],0,'#8d9cc9')}}
+  const q=.62,t=q*Math.sqrt(3)/2;for(let a=-9;a<=9;a++)for(let b=0;b<6;b++){const x=a*q*1.5,z=D/2+5.4+b*t*2+(a&1?t:0),tepi=Math.abs(x)*.42+Math.abs(b-1)*.9;if(tepi>4.2+(a*7%3)*.3)continue;if(luar)m.padat([...Array(6)].map((_,n)=>[x+Math.cos(-n*Math.PI/3)*q,-.21,z+Math.sin(-n*Math.PI/3)*q]),[[0,1,2,3,4,5]],(a+b)%3?'#d9d6cb':'#cbc8bd');for(let n=0;n<6;n++){if(n>2&&b)continue;const s=n*Math.PI/3,r=s+Math.PI/3;m.ruas([x+Math.cos(s)*q,-.2,z+Math.sin(s)*q],[x+Math.cos(r)*q,-.2,z+Math.sin(r)*q],0,'#8d9cc9')}}
+  if(luar){ // pohon kelapa di belakang dan rumput di halaman
+    for(const [X,Z,t,c] of [[3.2,-12,8.8,-.8],[6.4,-10,10.8,.6]]){const B=v=>[X+c*v*v*1.3,-.2+v*t,Z];for(let i=0;i<9;i++){const a=B(i/9),b=B((i+1)/9),s=.2-.009*i;m.padat([[a[0]-s,a[1],Z],[a[0]+s,a[1],Z],[b[0]+s*.86,b[1],Z],[b[0]-s*.86,b[1],Z]],[[0,1,2,3]],'#b58a63')}
+      const U=B(1);for(let n=0;n<11;n++){const s=n*Math.PI*2/11+X,P=v=>[U[0]+Math.cos(s)*v*3,U[1]+Math.sin(v*2.5)*1.15-v*v*1.1,U[2]+Math.sin(s)*v*3],kx=-Math.sin(s),kz=Math.cos(s);
+        for(let i=0;i<8;i++){const a=P(i/8),b=P((i+1)/8),l=.62*Math.sin(Math.PI*(.15+.8*i/8)),r=.62*Math.sin(Math.PI*(.15+.8*(i+1)/8));for(const e of [1,-1])m.padat([a,b,[b[0]+kx*r*e,b[1]-r*.75,b[2]+kz*r*e],[a[0]+kx*l*e,a[1]-l*.75,a[2]+kz*l*e]],[e>0?[0,1,2,3]:[3,2,1,0]],n%2?'#3f9468':HIJAU)}}}
+    for(let i=0;i<90;i++){const r=v=>((Math.sin(i*v)*43758.5)%1+1)%1,x=-22+r(12.9)*44,z=5+r(78.2)*3.4;if(Math.abs(x)*.42+Math.abs((z-7.6)/1.07-1)*.9<5.4||z<6&&Math.abs(x)<11)continue;for(let n=0;n<4;n++)m.ruas([x+n*.09,-.2,z],[x+n*.17-.13,.12+n%2*.13,z],0,HIJAU)}}
   // pakis haji di kiri kanan teras
   for(const X of [-4.1,4.1]){const Z=D/2+3.3;m.kotak(.34,.8,.34,COKLAT,{x:X,y:.2,z:Z});for(let n=0;n<11;n++){const s=n*Math.PI*2/11+.2,P=v=>[X+Math.cos(s)*v*1.5,.6+Math.sin(v*2.25)*.95,Z+Math.sin(s)*v*1.5];for(let i=0;i<9;i++){const a=P(i/9),b=P((i+1)/9),k=.26*(1.1-i/9);m.ruas(a,b,0,HIJAU);for(const e of [1,-1])m.ruas(a,[a[0]-Math.sin(s)*k*e+Math.cos(s)*.1,a[1]-.05,a[2]+Math.cos(s)*k*e+Math.sin(s)*.1],0,HIJAU)}}}
   return m}
