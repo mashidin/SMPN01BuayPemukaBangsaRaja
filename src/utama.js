@@ -4,12 +4,15 @@ import {gedung,gambarBerita} from './model.js';
 import {ATUR,LATAR} from './atur.js';
 import {suasana,jamSekolah,tulisJam,tulisan,css,campur} from './waktu.js';
 import {pengumuman} from './data.js';
-import {terdekat,papan} from './tampilan.js';
+import {terdekat,papan,sisa} from './tampilan.js';
 
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const diam=matchMedia('(prefers-reduced-motion:reduce)').matches,hp=()=>innerWidth<800,EASE='cubicBezier(.22,1,.36,1)';
 // halaman dibuat lebih dulu, jadi tanggal dihitung ulang memakai hari ini
 if($('.terdekat'))$('.terdekat').innerHTML=terdekat(pengumuman);if($('.papan'))$('.papan').innerHTML=papan(pengumuman);
+$$('[data-sisa]').forEach(e=>e.textContent=sisa(e.dataset.sisa));
+// menu di HP
+{const t=$('#menu'),h=$('header'),atur=b=>{h.classList.toggle('buka',b);t.setAttribute('aria-expanded',b);t.textContent=b?'Tutup':'Menu'};t.onclick=()=>atur(!h.classList.contains('buka'));addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('buka')){atur(false);t.focus()}});document.addEventListener('click',e=>{if(!h.contains(e.target))atur(false)});addEventListener('pagehide',()=>atur(false))}
 // dari halaman lain di situs ini, gambar langsung utuh supaya bisa berpindah mulus
 const dariDalam=document.referrer.startsWith(location.origin+'/')&&'onpagereveal' in window;
 
@@ -19,7 +22,7 @@ if($('#gedung')){
 const akar=document.documentElement.style,surya=$('#surya'),tanya=+new URLSearchParams(location.search).get('jam'),sekarang=()=>tanya||jamSekolah();
 const langsung=diam||dariDalam,S={gores:langsung?1:0,warna:langsung?1:0,buka:0,selam:0},kursor={x:0},J={jam:sekarang()};let lukis=()=>{},digeser=false,putar=null;
 const cat=()=>{const w=suasana(J.jam);akar.setProperty('--langit',css(w.langit));akar.setProperty('--tanah',css(w.tanah));akar.setProperty('--di-langit',tulisan(w.langit));akar.setProperty('--di-tanah',tulisan(w.tanah));
-  $('b',surya).textContent=tulisJam(J.jam);surya.setAttribute('aria-valuenow',Math.round(((J.jam%24)+24)%24*60));surya.setAttribute('aria-valuetext',`Pukul ${tulisJam(J.jam)}`);return w};
+  $('#jam').textContent=`, pukul ${tulisJam(J.jam)}`;surya.setAttribute('aria-valuenow',Math.round(((J.jam%24)+24)%24*60));surya.setAttribute('aria-valuetext',`Pukul ${tulisJam(J.jam)}`);return w};
 cat();
 try{
   const k=$('#gedung'),pena=new Pena(k),data=pena.muat(gedung(true)),T10=Math.tan(Math.PI/18);let W=0,H=0,dpr=1,minta=0;
@@ -52,7 +55,7 @@ const pasang=()=>{const y=scrollY,a=$('.kelas').offsetTop,kabar=$('.kabar')?.off
   const sembunyi=S.buka>.25;surya.inert=sembunyi;$('.terdekat').inert=sembunyi};
 addEventListener('scroll',pasang,{passive:true});pasang();
 if(!diam)createTimeline({defaults:{ease:'linear'},onUpdate:()=>{lukis();pasang()},autoplay:onScroll({target:'.panggung',enter:'top top',leave:'bottom bottom',sync:.7})})
-  .add('.pembuka, .terdekat, #surya b',{opacity:[1,0],duration:110},10)
+  .add('.pembuka, .terdekat',{opacity:[1,0],duration:110},10)
   .add(S,{buka:[0,1],duration:300,ease:'inOut(2)'},30)
   .add(S,{selam:[0,1],duration:345,ease:'inOut(1.6)'},335)
   .add({duration:330},670);

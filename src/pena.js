@@ -24,9 +24,9 @@ float acak(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4371.5);}
 float bulat(vec2 p,vec2 c,float r){return smoothstep(.7,-.7,length(p-c)-r);}
 float gumpal(vec2 p,vec2 c,float r){vec2 q=p-c;if(q.y<0.)return 0.;return max(max(bulat(q,vec2(0),r),bulat(q,vec2(r*1.25,0),r*.72)),max(bulat(q,vec2(-r*1.2,0),r*.6),bulat(q,vec2(r*2.1,0),r*.4)));}
 void main(){vec2 p=gl_FragCoord.xy/dpr,L=layar/dpr;float h=garisTanah*L.y;vec3 k=langit;
-vec2 g=floor(p/46.),t=(g+.15+.7*vec2(acak(g),acak(g+7.)))*46.;if(acak(g+3.)>.62)k=mix(k,benda,malam*bulat(p,t,.7+acak(g+5.)*.9));
+vec2 g=floor(p/46.),t=(g+.15+.7*vec2(acak(g),acak(g+7.)))*46.;if(acak(g+3.)>.62&&(L.x<800.?p.y<L.y-200.:p.x>400.))k=mix(k,benda,malam*bulat(p,t,.7+acak(g+5.)*.9));
 float b=bulat(p,surya,jari);b*=1.-sabit*bulat(p,surya+vec2(jari*.42,jari*.3),jari*.86);k=mix(k,benda,b);
-float u=min(L.x,1400.)/1400.*.55+.45;float a=max(gumpal(p,vec2(L.x*.47+gerak*14.,L.y*(L.x<800.?.73:.8)),30.*u),gumpal(p,vec2(L.x*.9+gerak*22.,L.y*.67),38.*u));k=mix(k,awan,a*(1.-malam));
+float u=min(L.x,1400.)/1400.*.55+.45;float a=max(gumpal(p,vec2(L.x*.47+gerak*14.,L.y*(L.x<800.?2.:.8)),30.*u),gumpal(p,vec2(L.x*.9+gerak*22.,L.y*.67),38.*u));k=mix(k,awan,a*(1.-malam));
 float x=p.x+gerak*6.,j=h+u*(34.+22.*sin(x*.0047+.6)+9.*sin(x*.013));k=mix(k,mix(langit,tanah,.45),smoothstep(-.7,.7,j-p.y));
 float y=h+u*(9.+5.*abs(sin(x*.031))+4.*abs(sin(x*.071+1.))+3.*abs(sin(x*.017)));k=mix(k,tanah*.84,smoothstep(-.7,.7,y-p.y));
 k=mix(k,tanah,smoothstep(-.7,.7,h-p.y));o=vec4(k,1);}`;
